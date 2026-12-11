@@ -1,23 +1,35 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Studio } from "@/components/imperio/studio";
+import { brand, safeCategory } from "@/lib/imperio";
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { categoria?: string } =>
+    typeof search["categoria"] === "string" ? { categoria: search["categoria"] } : {},
+  head: () => ({
+    meta: [
+      { title: "Império Digital | Design, Identidade Visual e Marketing Digital" },
+      { name: "description", content: brand.description },
+      { property: "og:title", content: "Império Digital | Ideias que movem marcas." },
+      { property: "og:description", content: brand.description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <Studio
+      category={safeCategory(search.categoria)}
+      onCategory={(value) => {
+        void navigate({
+          search: value === "Todos" ? {} : { categoria: value },
+          hash: "portfolio",
+          replace: true,
+          resetScroll: false,
+        });
+      }}
+    />
   );
 }

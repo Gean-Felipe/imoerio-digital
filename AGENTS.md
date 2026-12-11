@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Império Digital architecture
+- Keep the institutional page in src/routes/index.tsx and its presentation in src/components/imperio; this separates route/search metadata from editorial UI.
+- Centralize business contacts and only real supplied portfolio records in src/lib/imperio.ts; do not duplicate commercial data across sections.
+- Store the portfolio category in validated URL search state, so views survive reload and can be shared.
+- Use one scoped GSAP matchMedia/context with cleanup and reduced-motion support; avoid redundant animation libraries.
+- Define all palette, typography and visual surfaces through semantic CSS tokens in src/styles.css.
+- Until original logo artwork is supplied, display the business name as plain text, not a fabricated replacement logo.
+- Provide shareable /sobre, /servicos, /portfolio and /contato pages using Studio's section view, while / preserves the full institutional narrative.
+- Serve sitemap.xml from a request-origin server route to avoid publishing a guessed production domain.
