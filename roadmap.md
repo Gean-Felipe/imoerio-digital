@@ -6,3 +6,4 @@
 - [x] Add the two real portfolio artworks supplied by the user.
 - [ ] Display official Instagram embeds — waiting for publication URLs or authorized integration.
 - [x] Replace the paused W.app link with the direct WhatsApp number supplied by the owner.
+- [x] Visual refinement pass from the owner's "Refinamento Visual e Identidade Autoral" document: restrict orange to intentional accents, remove decorative elements without function, vary section composition, refine type scale and contrast, differentiate motion. Verify desktop and mobile after.

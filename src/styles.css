@@ -18,6 +18,7 @@
   --color-ring: var(--primary);
   --color-card: var(--secondary);
   --color-card-foreground: var(--foreground);
+  --color-silver: var(--silver);
   --color-popover: var(--secondary);
   --color-popover-foreground: var(--foreground);
   --color-destructive: var(--primary);
@@ -35,7 +36,7 @@
   --primary-foreground: oklch(0.145 0.005 260);
   --secondary: oklch(0.19 0.008 260);
   --elevated: oklch(0.235 0.009 260);
-  --muted-foreground: oklch(0.64 0.014 260);
+  --muted-foreground: oklch(0.705 0.014 260);
   --silver: oklch(0.875 0.011 260);
   --border: oklch(0.32 0.008 260);
   --gold: oklch(0.81 0.156 77);
@@ -142,7 +143,7 @@ h3 {
 }
 .site-header.is-scrolled {
   height: 82px;
-  background: color-mix(in oklab, var(--background) 93%, transparent);
+  background: color-mix(in oklab, var(--background) 96%, transparent);
   backdrop-filter: blur(16px);
   border-color: var(--border);
 }
@@ -251,11 +252,11 @@ h3 {
   pointer-events: none;
   background: radial-gradient(
     420px circle at var(--mouse-x, 65%) var(--mouse-y, 40%),
-    color-mix(in oklab, var(--primary) 7%, transparent),
+    color-mix(in oklab, var(--primary) 4%, transparent),
     transparent 80%
   );
   transition: opacity 0.5s;
-  opacity: 0.7;
+  opacity: 0.5;
 }
 .hero-grid {
   position: absolute;
@@ -274,22 +275,15 @@ h3 {
   justify-content: space-between;
   position: relative;
   z-index: 2;
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 1.8px;
-  color: var(--muted-foreground);
+  color: var(--silver);
 }
 .hero-topline > span:first-child {
-  color: var(--silver);
+  color: var(--foreground);
   display: flex;
   align-items: center;
   gap: 10px;
-}
-.hero-topline i {
-  width: 5px;
-  height: 5px;
-  background: var(--primary);
-  border-radius: 50%;
-  box-shadow: 0 0 12px var(--primary);
 }
 .hero-copy {
   position: relative;
@@ -304,7 +298,7 @@ h3 {
 h1 {
   font-size: clamp(75px, 8.7vw, 139px);
   line-height: 0.96;
-  letter-spacing: -6px;
+  letter-spacing: -0.045em;
   font-weight: 700;
 }
 .hero-line {
@@ -359,15 +353,7 @@ h1 {
   mask-image: radial-gradient(ellipse at center, var(--foreground) 35%, transparent 71%);
 }
 .hero-orbit {
-  width: 500px;
-  height: 500px;
-  position: absolute;
-  right: 9%;
-  top: 210px;
-  border: 1px solid color-mix(in oklab, var(--border) 36%, transparent);
-  border-radius: 50%;
-  z-index: -1;
-  transform: rotate(-35deg) scaleX(1.2);
+  display: none;
 }
 .art-note {
   position: absolute;
@@ -390,9 +376,9 @@ h1 {
   padding-top: 25px;
   position: relative;
   z-index: 2;
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 1.3px;
-  color: var(--muted-foreground);
+  color: var(--silver);
   line-height: 1.8;
 }
 .hero-bottom > a {
@@ -460,15 +446,15 @@ h1 {
   display: flex;
   justify-content: space-between;
   gap: 24px;
-  font-size: 8px;
-  letter-spacing: 1.65px;
+  font-size: 9px;
+  letter-spacing: 1.8px;
   color: var(--muted-foreground);
   padding-bottom: 27px;
   border-bottom: 1px solid var(--border);
   position: relative;
 }
 .section-label > span:first-child {
-  color: var(--primary);
+  color: var(--silver);
 }
 .about {
   padding-top: 75px;
@@ -488,16 +474,6 @@ h1 {
 .about-text {
   padding-top: 8px;
   max-width: 375px;
-}
-.mini-arrow {
-  display: block;
-  color: var(--primary);
-  margin-bottom: 26px;
-}
-.mini-arrow svg {
-  width: 38px;
-  height: 38px;
-  stroke-width: 1.3;
 }
 .about-text > p {
   font-size: 18px;
@@ -525,11 +501,15 @@ h1 {
   gap: 40px;
   margin: 48px 0 36px;
 }
-.section-heading h2,
-.instagram-section h2 {
-  font-size: clamp(32px, 4vw, 59px);
+.section-heading h2 {
+  font-size: clamp(30px, 3.3vw, 48px);
   line-height: 1.1;
-  letter-spacing: -2.1px;
+  letter-spacing: -1.8px;
+}
+.instagram-section h2 {
+  font-size: clamp(26px, 2.5vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -1.2px;
 }
 .muted-heading {
   color: var(--muted-foreground);
@@ -589,9 +569,9 @@ h1 {
   position: relative;
 }
 .service-copy > small {
-  font-size: 7px;
+  font-size: 8px;
   letter-spacing: 1.6px;
-  color: var(--primary);
+  color: var(--silver);
 }
 .service-copy > h3 {
   font-size: 25px;
@@ -619,8 +599,8 @@ h1 {
 .paper-back {
   background: var(--silver);
   color: var(--background);
-  transform: translate(-52px, -4px) rotate(-13deg);
-  font-size: 29px;
+  transform: translate(-92px, -4px) rotate(-13deg);
+  font-size: 25px;
   line-height: 1.1;
   padding-top: 30px;
 }
@@ -628,9 +608,10 @@ h1 {
   color: var(--primary);
 }
 .paper-front {
-  background: var(--primary);
-  color: var(--background);
-  transform: translate(45px, 7px) rotate(10deg);
+  background: var(--elevated);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  transform: translate(82px, 7px) rotate(10deg);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -648,24 +629,26 @@ h1 {
   display: block;
   font-size: 34px;
   text-align: right;
+  color: var(--primary);
 }
 .paper-front > small {
   font-size: 5px;
   letter-spacing: 1px;
 }
 .service-card:hover .paper-front {
-  transform: translate(50px, 0) rotate(5deg);
+  transform: translate(88px, 0) rotate(5deg);
 }
 .banner-art {
   width: 300px;
   padding: 24px 20px;
-  background: var(--primary);
-  color: var(--background);
+  background: var(--elevated);
+  color: var(--foreground);
+  border: 1px solid var(--border);
   transform: rotate(-6deg);
   height: 175px;
   position: relative;
   font-family: var(--font-display);
-  box-shadow: 14px 18px 0 var(--elevated);
+  box-shadow: 14px 18px 0 color-mix(in oklab, var(--shadow) 45%, transparent);
 }
 .banner-art > span {
   font-size: 16px;
@@ -677,6 +660,7 @@ h1 {
   font-size: 57px;
   letter-spacing: -4px;
   line-height: 1.1;
+  color: var(--primary);
 }
 .banner-art > svg {
   position: absolute;
@@ -685,6 +669,7 @@ h1 {
   width: 80px;
   height: 80px;
   stroke-width: 1.2;
+  color: var(--primary);
 }
 .banner-art > small {
   font-size: 6px;
@@ -698,10 +683,10 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 15px;
-  background: linear-gradient(140deg, var(--elevated), var(--background));
+  background: var(--elevated);
   position: relative;
   transform: rotate(-7deg);
-  box-shadow: 16px 9px 0 color-mix(in oklab, var(--elevated) 60%, transparent);
+  box-shadow: 16px 9px 0 color-mix(in oklab, var(--shadow) 35%, transparent);
 }
 .video-art > span {
   font-size: 7px;
@@ -838,7 +823,7 @@ h1 {
   align-items: center;
   padding: 35px 45px;
   position: relative;
-  background: linear-gradient(120deg, var(--secondary), var(--background));
+  background: var(--secondary);
 }
 .empty-graphic {
   position: relative;
@@ -922,8 +907,9 @@ h1 {
   color: var(--muted-foreground);
 }
 .differences {
-  background: var(--secondary);
+  background: var(--background);
   max-width: none;
+  border-top: 1px solid var(--border);
 }
 .difference-grid {
   display: grid;
@@ -948,8 +934,12 @@ h1 {
 }
 .difference-row > span {
   font-size: 10px;
-  color: var(--primary);
+  color: var(--muted-foreground);
   padding-top: 4px;
+  transition: color 0.3s;
+}
+.difference-row:hover > span {
+  color: var(--primary);
 }
 .difference-row h3 {
   font-size: 20px;
@@ -995,6 +985,10 @@ h1 {
   border-color: var(--primary);
 }
 .instagram-profile > svg:first-child {
+  color: var(--silver);
+  transition: color 0.3s;
+}
+.instagram-profile:hover > svg:first-child {
   color: var(--primary);
 }
 .instagram-profile h3 {
@@ -1027,21 +1021,18 @@ h1 {
 }
 .final-cta {
   border-top: 1px solid var(--border);
-  min-height: 570px;
+  min-height: 480px;
   isolation: isolate;
 }
 .cta-inner {
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 70px;
+  align-items: end;
+  text-align: left;
   position: relative;
   z-index: 2;
   padding-top: 48px;
-}
-.cta-spark {
-  display: block;
-  font-size: 50px;
-  color: var(--primary);
-  line-height: 1;
-  margin-bottom: 25px;
 }
 .final-cta h2 {
   font-size: clamp(40px, 5.4vw, 80px);
@@ -1052,21 +1043,12 @@ h1 {
   font-size: 13px;
   color: var(--muted-foreground);
   line-height: 1.8;
-  margin: 23px 0 28px;
-}
-.cta-ghost {
-  position: absolute;
-  right: -40px;
-  bottom: 0;
-  font-size: 440px;
-  line-height: 1;
-  color: color-mix(in oklab, var(--border) 25%, transparent);
-  z-index: -1;
-  pointer-events: none;
+  max-width: 340px;
+  margin: 0 0 26px;
 }
 .footer {
   padding-top: 55px;
-  padding-bottom: 25px;
+  padding-bottom: 42px;
   border-top: 1px solid var(--border);
   background: var(--secondary);
   max-width: none;
@@ -1093,7 +1075,7 @@ h1 {
 }
 .footer-links > small {
   font-size: 7px;
-  color: var(--muted-foreground);
+  color: var(--silver);
   letter-spacing: 1.8px;
   margin-bottom: 10px;
 }
@@ -1117,7 +1099,7 @@ h1 {
   align-items: center;
   border-top: 1px solid var(--border);
   padding-top: 23px;
-  color: var(--muted-foreground);
+  color: var(--silver);
   font-size: 8px;
 }
 .footer-bottom > span:nth-child(2) {
@@ -1125,7 +1107,20 @@ h1 {
   letter-spacing: 1px;
 }
 .footer-bottom > a {
+  color: var(--silver);
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+.footer-bottom > a:hover {
   color: var(--primary);
+  border-color: var(--primary);
 }
 .skip-link {
   position: fixed;
@@ -1294,7 +1289,7 @@ h1 {
     padding: 120px 6% 25px;
   }
   .hero-topline {
-    font-size: 6px;
+    font-size: 7px;
     letter-spacing: 1px;
   }
   .hero-topline > span:last-child {
@@ -1319,22 +1314,17 @@ h1 {
     max-width: 600px;
     opacity: 0.95;
   }
-  .hero-orbit {
-    top: 350px;
-    right: -28%;
-    width: 360px;
-    height: 360px;
-  }
   .hero-description {
     font-size: 12px;
-    max-width: 280px;
+    max-width: 320px;
     line-height: 1.85;
     margin-top: 280px;
   }
   .hero-actions {
-    gap: 18px;
+    gap: 14px;
     margin-top: 22px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
   }
   .hero-actions .action {
     font-size: 10px;
@@ -1352,13 +1342,13 @@ h1 {
   }
   .hero-bottom {
     margin-top: 45px;
-    font-size: 6px;
+    font-size: 7px;
   }
   .hero-bottom > span:nth-child(2) {
     display: none;
   }
   .hero-coordinate {
-    font-size: 5px;
+    font-size: 6px;
   }
   .marquee {
     padding: 18px 0;
@@ -1374,7 +1364,7 @@ h1 {
     padding: 57px 6%;
   }
   .section-label {
-    font-size: 6px;
+    font-size: 7px;
     letter-spacing: 1.1px;
     padding-bottom: 21px;
   }
@@ -1431,6 +1421,26 @@ h1 {
     height: 210px;
     margin: 10px 0 18px;
   }
+  .social-paper {
+    width: 128px;
+    height: 158px;
+    padding: 11px;
+  }
+  .paper-back {
+    font-size: 18px;
+    padding-top: 20px;
+    transform: translate(-62px, 2px) rotate(-10deg);
+  }
+  .paper-front {
+    transform: translate(56px, 8px) rotate(7deg);
+  }
+  .paper-front > b {
+    font-size: 14px;
+    letter-spacing: -0.6px;
+  }
+  .paper-front > b > span {
+    font-size: 20px;
+  }
   .service-copy > h3 {
     font-size: 24px;
   }
@@ -1452,6 +1462,8 @@ h1 {
     gap: 7px;
   }
   .portfolio-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 7px;
     margin-top: 28px;
   }
@@ -1459,6 +1471,7 @@ h1 {
     padding: 10px;
     font-size: 10px;
     gap: 10px;
+    justify-content: space-between;
   }
   .portfolio-empty {
     grid-template-columns: 1fr;
@@ -1513,13 +1526,15 @@ h1 {
     padding: 24px;
   }
   .final-cta {
-    min-height: 490px;
+    min-height: auto;
   }
   .cta-inner {
     padding-top: 35px;
   }
-  .cta-spark {
-    font-size: 38px;
+  .cta-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: start;
   }
   .final-cta h2 {
     font-size: clamp(33px, 8.5vw, 55px);
@@ -1527,18 +1542,11 @@ h1 {
   }
   .cta-inner p {
     font-size: 11px;
-  }
-  .cta-inner p br {
-    display: none;
+    max-width: 100%;
   }
   .cta-inner .action {
     font-size: 10px;
     gap: 20px;
-  }
-  .cta-ghost {
-    font-size: 280px;
-    bottom: 0;
-    right: -50px;
   }
   .footer-top {
     grid-template-columns: 1fr 1fr;
@@ -1549,13 +1557,13 @@ h1 {
     font-size: 10px;
   }
   .footer-links > small {
-    font-size: 6px;
+    font-size: 7px;
     letter-spacing: 1.2px;
   }
   .footer-bottom {
     gap: 16px;
     align-items: center;
-    font-size: 6px;
+    font-size: 7px;
   }
   .footer-bottom > span:nth-child(2) {
     display: none;
@@ -1621,9 +1629,6 @@ h1 {
   }
   .hero {
     min-height: 970px;
-  }
-  .hero-orbit {
-    top: 400px;
   }
   .art-note {
     bottom: 10%;

@@ -8,7 +8,6 @@ import {
   Instagram,
   Play,
   Pause,
-  MoveUpRight,
 } from "lucide-react";
 import { useHydrated } from "@tanstack/react-router";
 import { gsap } from "gsap";
@@ -83,18 +82,41 @@ export function Studio({
         });
         gsap.from(".hero-art", { opacity: 0, scale: 0.88, duration: 1.5, ease: "power3.out" });
         gsap.to(".hero-art img", {
-          y: 65,
-          rotation: 4,
+          y: 38,
+          rotation: 1.5,
           ease: "none",
           scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 },
         });
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
+          const trigger = { trigger: el, start: "top 92%", once: true };
+          if (el.classList.contains("section-label")) {
+            gsap.from(el, { opacity: 0, duration: 0.6, ease: "power2.out", scrollTrigger: trigger });
+          } else if (el.matches("h2")) {
+            gsap.from(el, {
+              clipPath: "inset(0 0 100% 0)",
+              opacity: 0.25,
+              duration: 0.9,
+              ease: "power3.out",
+              scrollTrigger: trigger,
+            });
+          } else {
+            gsap.from(el, {
+              y: 24,
+              opacity: 0,
+              duration: 0.7,
+              ease: "power3.out",
+              scrollTrigger: trigger,
+            });
+          }
+        });
+        gsap.utils.toArray<HTMLElement>(".difference-row").forEach((el, index) => {
           gsap.from(el, {
-            y: 35,
             opacity: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 92%", once: true },
+            x: -18,
+            duration: 0.6,
+            delay: index * 0.08,
+            ease: "power2.out",
+            scrollTrigger: { trigger: el, start: "top 94%", once: true },
           });
         });
         gsap.utils.toArray<HTMLElement>(".project-image").forEach((el) => {
@@ -199,11 +221,8 @@ export function Studio({
         {view === "inicio" && (
           <section id="inicio" className="hero spotlight" onMouseMove={spotlight}>
             <div className="hero-grid" aria-hidden="true" />
-            <div className="hero-orbit" aria-hidden="true" />
             <div className="hero-topline">
-              <span>
-                <i /> ESTRATÉGIA. DESIGN. CRESCIMENTO.
-              </span>
+              <span>ESTRATÉGIA. DESIGN. CRESCIMENTO.</span>
               <span>INDEPENDENTE POR ESSÊNCIA.</span>
             </div>
             <div className="hero-art">
@@ -230,7 +249,7 @@ export function Studio({
                 </span>
                 <span className="hero-line">
                   <span>
-                    MARCAS<span className="text-primary">.</span>
+                    MARCAS<span className="text-silver">.</span>
                   </span>
                 </span>
               </h1>
@@ -305,12 +324,9 @@ export function Studio({
                 <br />
                 QUE FAZ SUA
                 <br />
-                MARCA <span className="text-primary">AVANÇAR.</span>
+                MARCA <span className="text-silver">AVANÇAR.</span>
               </h2>
               <div className="about-text" data-reveal>
-                <span className="mini-arrow" aria-hidden="true">
-                  <MoveUpRight />
-                </span>
                 <p>
                   A Império Digital acredita que uma presença digital bem construída faz toda a
                   diferença.
@@ -454,7 +470,7 @@ export function Studio({
               <h2>
                 TRABALHOS QUE
                 <br />
-                <span className="text-primary">FALAM POR SI.</span>
+                <span className="text-silver">FALAM POR SI.</span>
               </h2>
               <p>
                 Design feito para representar.
@@ -470,7 +486,11 @@ export function Studio({
                   onClick={() => onCategory(value)}
                 >
                   {value}
-                  <span>{filterProjects(projects, value).length.toString().padStart(2, "0")}</span>
+                  {filterProjects(projects, value).length > 0 && (
+                    <span>
+                      {filterProjects(projects, value).length.toString().padStart(2, "0")}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
@@ -607,9 +627,7 @@ export function Studio({
                   <small>Design e marketing digital</small>
                 </div>
                 <ArrowUpRight size={24} />
-                <span className="instagram-follow">
-                  Seguir no Instagram <ArrowUpRight size={16} />
-                </span>
+                <span className="instagram-follow">Seguir no Instagram</span>
               </a>
             </div>
           </section>
@@ -621,23 +639,18 @@ export function Studio({
               <span>VAMOS MAIS LONGE. JUNTOS.</span>
             </div>
             <div className="cta-inner" data-reveal>
-              <span className="cta-spark" aria-hidden="true">
-                ✳
-              </span>
               <h2>
                 SUA MARCA MERECE
                 <br />
                 IR <span className="text-primary">MAIS LONGE.</span>
               </h2>
-              <p>
-                Vamos transformar suas ideias em uma presença digital
-                <br />
-                que realmente represente o potencial do seu negócio?
-              </p>
-              <ContactButton>Quero fortalecer minha marca</ContactButton>
-            </div>
-            <div className="cta-ghost" aria-hidden="true">
-              ↗
+              <div className="cta-side">
+                <p>
+                  Vamos transformar suas ideias em uma presença digital que realmente represente o
+                  potencial do seu negócio?
+                </p>
+                <ContactButton>Quero fortalecer minha marca</ContactButton>
+              </div>
             </div>
           </section>
         )}
